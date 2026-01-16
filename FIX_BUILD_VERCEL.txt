@@ -1,0 +1,76 @@
+✅ FIX BUILD VERCEL - V3
+========================
+
+PROBLEMA:
+---------
+❌ Deploy directory 'dist' does not exist
+❌ Build script returned non-zero exit code: 2
+
+CAUSA:
+------
+npm run build fallisce → dist/ non viene creato
+
+FIX APPLICATI:
+--------------
+✅ 1. Creato plugin Vite per figma:asset
+   → /vite-plugin-figma-asset.ts
+
+✅ 2. Type declarations per figma:asset
+   → /vite-env.d.ts
+
+✅ 3. Aggiornato vite.config.ts
+   → Usa figmaAssetPlugin()
+
+✅ 4. Configurato tsconfig.json
+   → moduleResolution: "bundler"
+   → skipLibCheck: true
+
+COSA FA IL PLUGIN:
+------------------
+Converte:
+  figma:asset/xyz.png → /assets/xyz.png
+
+Durante il build, Rollup riesce a risolvere
+gli import di figma:asset senza errori.
+
+TEST LOCALE (CRITICO):
+---------------------
+npm install
+npm run build
+
+Se vedi:
+  ✓ built in XX seconds
+  → dist/ creata
+  → FUNZIONA! ✅
+
+Se fallisce:
+  → Leggi /BUILD_TROUBLESHOOT.md
+
+DEPLOY:
+-------
+vercel --prod
+
+ALTERNATIVA SE FALLISCE:
+-----------------------
+1. Build locale: npm run build
+2. Deploy dist: cd dist && vercel --prod
+
+Oppure:
+- Netlify: drag & drop dist/
+- GitHub Pages: npm run deploy
+
+STATUS:
+-------
+🟢 Plugin configurato
+🟢 Type declarations OK
+🟢 Vite config OK
+🟢 Ready to build!
+
+NEXT:
+-----
+1. npm run build  (test locale)
+2. vercel --prod  (se test OK)
+
+📖 DOC COMPLETA: /BUILD_TROUBLESHOOT.md
+
+🚀 GO!

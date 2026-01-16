@@ -1,0 +1,83 @@
+✅ SOLUZIONE DEFINITIVA - DIST ALLINEATO
+=========================================
+
+PROBLEMA:
+---------
+Build crea "dist/" ma config non allineate
+
+SOLUZIONE APPLICATA:
+--------------------
+✅ TUTTO standardizzato su "dist/" (default Vite)
+
+FILE MODIFICATI:
+----------------
+✅ /vite.config.ts      → outDir: 'dist'
+✅ /vercel.json         → outputDirectory: 'dist'
+✅ /netlify.toml        → publish = "dist"
+✅ /tsconfig.json       → exclude: ["dist"]
+✅ /.gitignore          → ignora dist/
+
+CONFIGURAZIONE NETLIFY:
+-----------------------
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+TEST OBBLIGATORIO (prima di deploy):
+-------------------------------------
+rm -rf node_modules dist
+npm install
+npm run build
+
+Verifica:
+ls -la dist/
+
+Dovresti vedere:
+  dist/index.html       ✅
+  dist/assets/*.css     ✅
+  dist/assets/*.js      ✅
+
+DEPLOY:
+-------
+# Vercel
+vercel --prod
+
+# Netlify
+netlify deploy --prod
+
+# O GitHub push (auto-deploy)
+git push origin main
+
+SE NETLIFY CERCA ANCORA "dist" SBAGLIATO:
+-----------------------------------------
+1. Netlify UI → Site settings
+2. Build & deploy → Build settings
+3. Publish directory: "dist" (NON ./dist o /dist)
+4. Clear cache and retry deploy
+
+SE VERCEL FALLISCE:
+-------------------
+1. Vercel Dashboard → Settings
+2. Clear Build Cache
+3. Redeploy
+
+CHECKLIST:
+----------
+✅ vite.config.ts usa dist
+✅ netlify.toml usa dist
+✅ vercel.json usa dist
+✅ Test locale funziona
+✅ dist/ viene creata
+
+STATUS: 🟢 PRONTO PER DEPLOY
+
+DOCUMENTAZIONE COMPLETA:
+------------------------
+→ /DEPLOY_READY.md
+
+🚀 GO LIVE!

@@ -1,0 +1,82 @@
+⚡ NETLIFY FIX - BUILD FOLDER MISMATCH
+========================================
+
+PROBLEMA DAI LOG:
+-----------------
+Line 165: build/assets/index-*.js  ← Build PRODUCE "build/"
+Line 185: publish: /opt/build/repo/dist  ← Netlify CERCA "dist/"
+Line 179: Deploy directory 'dist' does not exist ← FALLISCE
+
+CAUSA:
+------
+Build crea "build/" ma Netlify cerca "dist/"
+
+SOLUZIONE APPLICATA:
+--------------------
+✅ TUTTO allineato su "build/" (quello che build produce)
+
+FILE MODIFICATI:
+----------------
+✅ /vite.config.ts    → outDir: 'build'
+✅ /netlify.toml      → publish = "build"
+✅ /vercel.json       → outputDirectory: 'build'
+✅ /tsconfig.json     → exclude: ["build"]
+
+CONFIGURAZIONE NETLIFY:
+-----------------------
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+DEPLOY IMMEDIATO:
+-----------------
+# Commit
+git add .
+git commit -m "Fix: align to build/ folder"
+git push origin main
+
+# Netlify auto-deploy ✅
+# Vercel auto-deploy ✅
+
+O MANUALE:
+----------
+netlify deploy --prod --dir=build
+
+IMPORTANTE - UI SETTINGS:
+-------------------------
+Se continua a fallire:
+
+1. Netlify Dashboard
+2. Site settings → Build & deploy
+3. Build settings → Edit
+4. Publish directory: "build" (NON "dist")
+5. SAVE
+6. Clear cache and retry deploy
+
+VERIFICA LOCALE (opzionale):
+---------------------------
+npm run build
+ls -la build/
+
+Dovresti vedere:
+  build/index.html ✅
+  build/assets/    ✅
+
+STATUS:
+-------
+🟢 PRONTO PER DEPLOY
+
+DOCUMENTAZIONE:
+---------------
+→ /DEPLOY_FINAL_BUILD.md (guida completa)
+
+NEXT STEP:
+----------
+git push origin main
+
+🚀 LIVE IN 2 MINUTI!

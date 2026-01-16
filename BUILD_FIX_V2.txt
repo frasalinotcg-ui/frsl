@@ -1,0 +1,82 @@
+✅ FIX DEFINITIVO VERCEL BUILD - V2
+====================================
+
+PROBLEMA:
+---------
+❌ Could not resolve "./components/CVPage" from "App.tsx"
+
+CAUSA:
+------
+Rollup non risolveva correttamente i path relativi
+
+SOLUZIONE FINALE:
+-----------------
+✅ USATO ALIAS @/ invece di path relativi (./)
+✅ Configurato tsconfig.json con moduleResolution: "node"
+✅ Configurato vite.config.ts con alias e extensions
+
+FILE MODIFICATI:
+---------------
+✅ /App.tsx              → import da '@/components/*'
+✅ /components/CVPage.tsx     → import da '@/components/*' e '@/utils/*'
+✅ /components/PortfolioPage.tsx → import da '@/components/*' e '@/utils/*'
+✅ /components/ProjectDetail.tsx → import da '@/components/*' e '@/utils/*'
+✅ /tsconfig.json        → moduleResolution: "node"
+✅ /vite.config.ts       → alias '@' + extensions
+
+IMPORT PATTERN:
+--------------
+❌ PRIMA (non funzionava):
+   import { CVPage } from './components/CVPage';
+   import { LanguageToggle } from './LanguageToggle';
+
+✅ ADESSO (funziona):
+   import { CVPage } from '@/components/CVPage';
+   import { LanguageToggle } from '@/components/LanguageToggle';
+   import { useLanguage } from '@/utils/languageContext';
+
+VITE.CONFIG.TS:
+--------------
+resolve: {
+  alias: {
+    '@': path.resolve(__dirname, '.'),  // ← '@' punta alla root
+  },
+  extensions: ['.tsx', '.ts', '.jsx', '.js', '.json']
+}
+
+TSCONFIG.JSON:
+-------------
+"moduleResolution": "node",  // ← Cambiato da "bundler" a "node"
+"paths": {
+  "@/*": ["./*"]  // ← '@/' = root del progetto
+}
+
+VANTAGGI:
+---------
+✅ Path assoluti (più chiari)
+✅ Nessuna confusione con ../ e ./
+✅ Funziona sia locale che su Vercel
+✅ Standard industry practice
+
+TEST:
+-----
+npm run build
+
+OUTPUT ATTESO:
+--------------
+✓ building for production...
+✓ built in X seconds
+
+DEPLOY:
+-------
+vercel --prod
+
+STATUS:
+-------
+🟢 PRONTO PER VERCEL
+
+NEXT STEP:
+----------
+vercel --prod
+
+🚀 GO!

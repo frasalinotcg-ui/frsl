@@ -1,0 +1,44 @@
+⚡ QUICK FIX - BUILD/DIST MISMATCH
+===================================
+
+PROBLEMA:
+---------
+Build crea "build/" ma Vercel/Netlify cercano "dist/"
+
+SOLUZIONE:
+----------
+✅ Standardizzato tutto su "build/"
+
+FILE MODIFICATI:
+----------------
+✅ vite.config.ts     → outDir: 'build'
+✅ vercel.json        → outputDirectory: 'build'
+✅ netlify.toml       → publish = "build" (NUOVO)
+✅ tsconfig.json      → exclude: [..., "build"]
+✅ .gitignore         → ignora build/ (NUOVO)
+
+TEST:
+-----
+npm run build
+
+Verifica:
+ls -la build/
+
+Dovresti vedere:
+  build/index.html
+  build/assets/
+
+DEPLOY:
+-------
+vercel --prod
+
+O:
+netlify deploy --prod
+
+DONE! ✅
+
+DOCUMENTAZIONE COMPLETA:
+------------------------
+→ /SOLUTION_BUILD_MISMATCH.md
+
+🚀 GO LIVE!

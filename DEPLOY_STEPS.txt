@@ -1,0 +1,76 @@
+🚀 DEPLOY STEPS - SEGUI QUESTI PASSI
+=====================================
+
+STEP 1: COMMIT LE MODIFICHE
+----------------------------
+git status
+git add .
+git commit -m "Fix: align configs to build/ folder for Netlify"
+
+STEP 2: PUSH SU GITHUB
+----------------------
+git push origin main
+
+STEP 3: VERIFICA NETLIFY UI (IMPORTANTE!)
+------------------------------------------
+1. Vai su https://app.netlify.com
+2. Seleziona il tuo sito
+3. Site settings → Build & deploy → Continuous Deployment
+4. Build settings → Edit settings
+5. VERIFICA/MODIFICA:
+   
+   Build command:      npm run build
+   Publish directory:  build          ← DEVE ESSERE "build" NON "dist"
+   Base directory:     (vuoto)
+
+6. SAVE (se hai modificato)
+
+STEP 4: CLEAR CACHE E REDEPLOY
+-------------------------------
+1. Nella stessa pagina Netlify
+2. Scroll down → "Clear cache and retry deploy"
+3. CLICK
+4. Aspetta 2-3 minuti
+
+STEP 5: VERIFICA DEPLOY
+------------------------
+Guarda i log Netlify. Dovresti vedere:
+
+✅ build/index.html (NON dist/index.html)
+✅ Deploying build/ to CDN
+✅ Site is live
+
+STEP 6: SITO LIVE! 🎉
+---------------------
+URL: https://your-site.netlify.app
+
+ALTERNATIVE - DEPLOY MANUALE:
+==============================
+
+Se auto-deploy non funziona:
+
+npm install -g netlify-cli
+netlify login
+netlify deploy --prod --dir=build
+
+TROUBLESHOOTING:
+================
+
+Se fallisce ancora:
+-------------------
+1. Verifica che netlify.toml sia committato:
+   git log --oneline -1
+   
+2. Verifica UI settings Netlify (STEP 3)
+
+3. Clear cache (STEP 4)
+
+4. Prova deploy manuale:
+   netlify deploy --prod --dir=build
+
+DOCUMENTAZIONE:
+===============
+→ /DEPLOY_FINAL_BUILD.md (guida dettagliata)
+→ /NETLIFY_FIX_BUILD.txt (summary veloce)
+
+🎯 GO!
